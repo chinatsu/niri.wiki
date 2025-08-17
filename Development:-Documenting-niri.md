@@ -1,4 +1,4 @@
-niri's documentation files are found in `docs/wiki/` and should be viewable and [browsable](#browsable) in at least three systems:
+niri's documentation files are found in `docs/wiki/` and should be viewable and browsable in at least three systems:
 
 *   The GitHub repo's markdown file preview
 *   [The GitHub repo's wiki](https://github.com/YaLTeR/niri/wiki)
@@ -19,6 +19,8 @@ To set up and run the documentation site locally, it is recommended to use [uv](
 
 ### Serving the site locally with uv
 
+In the `docs/` subdirectory:
+
 *   `uv sync`
 *   `uv run mkdocs serve`
 
@@ -30,7 +32,7 @@ Changes made to the documentation while the development server is running will c
 > Images may not be visible, as they are stored on Git LFS.
 > If this is the case, run `git lfs pull`.
 
-## Browsable
+## Elements
 
 Elements such as links, admonitions, images, and snippets should work as expected in markdown file previews on GitHub, the GitHub repo's wiki, and in the documentation site.
 
@@ -57,6 +59,18 @@ The above admonition is written like this:
 ### Images
 
 Images should have relative links to resources in `docs/wiki/img/`, and should contain sensible alt-text.
+
+### Videos
+
+For compatibility with both mkdocs and GitHub Wiki, videos need to be wrapped in a `<video>` tag (displayed by mkdocs) and have the video link again as fallback text (displayed by GitHub Wiki) padded with blank lines.
+
+```html
+<video controls src="https://github.com/user-attachments/assets/379a5d1f-acdb-4c11-b36c-e85fd91f0995">
+
+https://github.com/user-attachments/assets/379a5d1f-acdb-4c11-b36c-e85fd91f0995
+
+</video>
+```
 
 ### Snippets
 
